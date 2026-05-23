@@ -1,0 +1,69 @@
+{
+  "title": "Runpod Translate (NLLB-200 · M2M-100 · MarianMT)",
+  "description": "Serverless multilingual translation across 200+ languages. Defaults to Meta's NLLB-200; also runs M2M-100 and Helsinki-NLP MarianMT pairs. Supports batch translation, document mode (paragraph-preserving), auto language detection (langid), and naive sentence alignment.",
+  "type": "serverless",
+  "category": "language",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 20,
+    "presets": [
+      {
+        "name": "NLLB 600M Fast",
+        "defaults": {
+          "TRANSLATE_MODEL": "facebook/nllb-200-distilled-600M",
+          "ENGINE": "nllb",
+          "MAX_LENGTH": "512",
+          "NUM_BEAMS": "5"
+        }
+      },
+      {
+        "name": "NLLB 1.3B",
+        "defaults": {
+          "TRANSLATE_MODEL": "facebook/nllb-200-distilled-1.3B",
+          "ENGINE": "nllb",
+          "MAX_LENGTH": "512",
+          "NUM_BEAMS": "5"
+        }
+      },
+      {
+        "name": "NLLB 3.3B Best",
+        "defaults": {
+          "TRANSLATE_MODEL": "facebook/nllb-200-3.3B",
+          "ENGINE": "nllb",
+          "MAX_LENGTH": "1024",
+          "NUM_BEAMS": "5"
+        }
+      },
+      {
+        "name": "M2M-100 418M",
+        "defaults": {
+          "TRANSLATE_MODEL": "facebook/m2m100_418M",
+          "ENGINE": "m2m",
+          "MAX_LENGTH": "512",
+          "NUM_BEAMS": "5"
+        }
+      },
+      {
+        "name": "Marian pair (auto opus-mt-{src}-{tgt})",
+        "defaults": {
+          "TRANSLATE_MODEL": "",
+          "ENGINE": "marian",
+          "MAX_LENGTH": "512",
+          "NUM_BEAMS": "4"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "TRANSLATE_MODEL",
+        "input": {
+          "name": "Translate Model",
+          "type": "string",
+          "description": "Hugging Face model name. Allow-listed: facebook/nllb-200-distilled-600M, facebook/nllb-200-1.3B, facebook/nllb-200-distilled-1.3B, facebook/nllb-200-3.3B, facebook/m2m100_418M, facebook/m2m100_1.2B. Leave blank to let Marian pick opus-mt-{src}-{tgt} at request time.",
+          "default": "facebook/nllb-200-distilled-600M"
+        }
+      }
+    ]
+  }
+}

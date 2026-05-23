@@ -1,0 +1,126 @@
+{
+  "tests": [
+    {
+      "name": "translate_en_to_fr",
+      "input": {
+        "text": "Hello, how are you today?",
+        "source_lang": "en",
+        "target_lang": "fr",
+        "engine": "nllb"
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "translate_en_to_fa_persian",
+      "input": {
+        "text": "The quick brown fox jumps over the lazy dog.",
+        "source_lang": "en",
+        "target_lang": "fa",
+        "engine": "nllb",
+        "model": "facebook/nllb-200-distilled-600M"
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "translate_fa_to_en_persian",
+      "input": {
+        "text": "سلام دنیا، حال شما چطور است؟",
+        "source_lang": "fa",
+        "target_lang": "en",
+        "engine": "nllb"
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "translate_batch_list",
+      "input": {
+        "texts": [
+          "Good morning.",
+          "Where is the train station?",
+          "Two coffees please."
+        ],
+        "source_lang": "en",
+        "target_lang": "es",
+        "engine": "nllb"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "translate_auto_detect_source",
+      "input": {
+        "text": "Bonjour, comment allez-vous?",
+        "source_lang": "auto",
+        "target_lang": "fa",
+        "engine": "nllb"
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "translate_mixed_sources_auto_to_fa",
+      "input": {
+        "texts": [
+          "Bonjour le monde.",
+          "Hello, world.",
+          "Le chat est sur le tapis."
+        ],
+        "source_lang": "auto",
+        "target_lang": "fa",
+        "engine": "nllb",
+        "model": "facebook/nllb-200-1.3B"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "document_mode_multi_paragraph",
+      "input": {
+        "tasks": ["document"],
+        "document": "Introduction.\n\nThis is the first paragraph. It contains multiple sentences. The translator should keep paragraph breaks intact.\n\nA second paragraph follows. Blank lines must be preserved on the way out.\n\nFinal thoughts go here.",
+        "source_lang": "en",
+        "target_lang": "fa",
+        "engine": "nllb"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "engine_m2m_zh_to_en",
+      "input": {
+        "text": "你好，世界",
+        "source_lang": "zh",
+        "target_lang": "en",
+        "engine": "m2m",
+        "model": "facebook/m2m100_418M"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "engine_marian_de_to_en",
+      "input": {
+        "text": "Guten Morgen, wie geht es Ihnen?",
+        "source_lang": "de",
+        "target_lang": "en",
+        "engine": "marian"
+      },
+      "timeout": 180000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "TRANSLATE_MODEL",
+        "value": "facebook/nllb-200-distilled-600M"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
