@@ -1,0 +1,8 @@
+runpod
+transformers>=4.40.0
+torch
+sentencepiece
+sacremoses
+langid
+requests
+accelerate
