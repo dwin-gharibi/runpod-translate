@@ -248,6 +248,27 @@ The image base is `nvidia/cuda:12.1.0-cudnn8-runtime-ubuntu22.04`. PyTorch
 default model; it can always be overridden per request via the `model`
 field on the input.
 
+### Run locally without Docker (macOS / Apple Silicon)
+
+The pinned cu121 wheels don't build on Apple Silicon. To run the same handler
+contract locally, serve `handler.py` behind a small Flask shim — see
+[`local_server.py`](./local_server.py). Same payload and response shapes as the
+RunPod endpoint (`POST /runsync`, `/run` + `/status/<id>`, `/health`):
+
+```bash
+pip install 'transformers>=4.40,<5' torch sentencepiece sacremoses flask flask-cors
+python3 local_server.py            # serves on http://127.0.0.1:8000
+curl -sS -X POST http://127.0.0.1:8000/runsync \
+  -H "Content-Type: application/json" \
+  -d '{"input":{"text":"Hello world.","source_lang":"en","target_lang":"th"}}'
+```
+
+Note: pin `transformers<5` — the translation pipeline task was removed in 5.x.
+`langid` (auto-detect) requires Python ≤3.11; without it, `source_lang: "auto"`
+falls back to `"en"` gracefully. First call downloads the model (~2.5 GB for
+NLLB-200-distilled-600M) and pays a ~20-30 s cold start; later calls reuse the
+in-process model cache.
+
 ## Caching
 
 Models are cached in-process per `(model_name, device, dtype)`. The first
